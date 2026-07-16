@@ -1,0 +1,12 @@
+.app-header {
+  text-align: left;
+}
+
+.app-header h1 {
+  cursor: pointer;
+  user-select: none;
+}
+
+.app-header h1:hover {
+  text-decoration: underline;
+}

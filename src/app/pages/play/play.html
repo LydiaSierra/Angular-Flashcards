@@ -1,1 +1,51 @@
-<p>play works!</p>
+@if (flashcards.length === 0) {
+
+  <h2>No flashcards</h2>
+
+  <p>
+    This category has no cards yet.
+  </p>
+
+}
+@else {
+
+  <h2>Study Mode</h2>
+
+  <div class="card">
+
+    <p><strong>Question</strong></p>
+
+    <h3>
+      {{ currentFlashcard?.question }}
+    </h3>
+
+    @if (currentFlashcard?.imageUrl) {
+
+      <img
+        [src]="currentFlashcard!.imageUrl"
+        [alt]="currentFlashcard!.question">
+
+    }
+
+  </div>
+
+  <p>
+    Card
+    {{ currentIndex + 1 }}
+    /
+    {{ flashcards.length }}
+  </p>
+
+  <button
+    (click)="previous()"
+    [disabled]="currentIndex === 0">
+    ◀ Previous
+  </button>
+
+  <button
+    (click)="next()"
+    [disabled]="currentIndex === flashcards.length - 1">
+    Next ▶
+  </button>
+
+}
