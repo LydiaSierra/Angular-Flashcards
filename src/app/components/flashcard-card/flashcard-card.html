@@ -1,24 +1,31 @@
-<div class="flashcard">
+<div
+  class="flashcard"
+  [class.flipped]="flipped()">
 
-  <img
-    [src]="flashcard().imageUrl"
-    [alt]="flashcard().question">
+  <div class="flashcard-inner">
 
-  <h3>
-    {{ flashcard().question }}
-  </h3>
+    <div class="flashcard-front">
 
-  <div class="actions">
+      <h2>
+        {{ flashcard().question }}
+      </h2>
 
-    <button
-      (click)="requestEdit()">
-      Edit
-    </button>
+      @if (flashcard().imageUrl) {
 
-    <button
-      (click)="requestDelete()">
-      Delete
-    </button>
+        <img
+          [src]="flashcard().imageUrl">
+
+      }
+
+    </div>
+
+    <div class="flashcard-back">
+
+      <h2>
+        {{ flashcard().answer }}
+      </h2>
+
+    </div>
 
   </div>
 

@@ -3,10 +3,13 @@ import { ActivatedRoute } from '@angular/router';
 
 import { FlashcardData } from '../../services/flashcard-data';
 import { Flashcard } from '../../models/flashcard';
+import { FlashcardCard }
+  from '../../components/flashcard-card/flashcard-card';
+
 
 @Component({
   selector: 'app-play',
-  imports: [],
+  imports: [FlashcardCard],
   templateUrl: './play.html',
   styleUrl: './play.css',
 })
@@ -15,6 +18,10 @@ export class Play {
   flashcards: Flashcard[] = [];
 
   currentIndex = 0;
+
+  categoryiD = 0;
+
+  isFlipped = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -52,6 +59,8 @@ export class Play {
 
       this.currentIndex++;
 
+      this.isFlipped = false;
+
     }
 
   }
@@ -61,8 +70,15 @@ export class Play {
     if (this.currentIndex > 0) {
 
       this.currentIndex--;
+      this.isFlipped = false;
 
     }
+
+  }
+
+  toggleCard(): void {
+
+    this.isFlipped = !this.isFlipped;
 
   }
 

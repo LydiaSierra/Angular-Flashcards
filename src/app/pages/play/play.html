@@ -2,50 +2,49 @@
 
   <h2>No flashcards</h2>
 
-  <p>
-    This category has no cards yet.
-  </p>
-
 }
 @else {
 
   <h2>Study Mode</h2>
 
-  <div class="card">
+  @if (currentFlashcard) {
 
-    <p><strong>Question</strong></p>
+    <app-flashcard-card
+      [flashcard]="currentFlashcard"
+      [flipped]="isFlipped">
+    </app-flashcard-card>
 
-    <h3>
-      {{ currentFlashcard?.question }}
-    </h3>
+  }
 
-    @if (currentFlashcard?.imageUrl) {
+  <button (click)="toggleCard()">
 
-      <img
-        [src]="currentFlashcard!.imageUrl"
-        [alt]="currentFlashcard!.question">
-
+    @if (!isFlipped) {
+      Show Answer
+    }
+    @else {
+      Show Question
     }
 
-  </div>
+  </button>
 
   <p>
-    Card
-    {{ currentIndex + 1 }}
-    /
-    {{ flashcards.length }}
+    Card {{ currentIndex + 1 }} / {{ flashcards.length }}
   </p>
 
   <button
     (click)="previous()"
     [disabled]="currentIndex === 0">
+
     ◀ Previous
+
   </button>
 
   <button
     (click)="next()"
     [disabled]="currentIndex === flashcards.length - 1">
+
     Next ▶
+
   </button>
 
 }
