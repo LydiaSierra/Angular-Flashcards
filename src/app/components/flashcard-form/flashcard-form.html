@@ -1,0 +1,35 @@
+<form
+  [formGroup]="form"
+  (ngSubmit)="onSave()">
+
+<h3>New Flashcard</h3>
+
+<label>Question</label>
+
+<input
+  type="text"
+  formControlName="question">
+
+<br><br>
+
+<label>Answer</label>
+
+<input
+  type="text"
+  formControlName="answer">
+
+<br><br>
+
+<label>Image URL</label>
+
+<input
+  type="text"
+  formControlName="imageUrl">
+
+<br><br>
+
+<button type="submit">
+  Save
+</button>
+
+</form>

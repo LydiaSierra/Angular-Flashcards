@@ -1,0 +1,25 @@
+<h2>Categories</h2>
+
+<input
+  type="text"
+  placeholder="Category name"
+  [(ngModel)]="newCategoryName">
+
+<button
+  (click)="addCategory()">
+  Add Category
+</button>
+
+<hr>
+
+@for (
+  category of categories;
+  track category.id
+) {
+  <app-category-card
+    [category]="category"
+    (openRequested)="openCategory($event)"
+    (editRequested)="editCategory($event)"
+    (deleteRequested)="deleteCategory($event)">
+  </app-category-card>
+}

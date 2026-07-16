@@ -1,0 +1,43 @@
+@if (category) {
+
+<h2>
+  {{ category.name }}
+</h2>
+
+<p>
+  Category ID:
+  {{ categoryId }}
+</p>
+
+<app-flashcard-form [categoryId]="categoryId" [flashcard]="editingFlashcard" (saved)="saveFlashcard($event)">
+</app-flashcard-form>
+
+
+}
+@else {
+
+<p>
+  Category not found.
+</p>
+
+}
+
+
+<hr>
+
+<h3>Flashcards</h3>
+
+<div class="flashcards-grid">
+
+  @for (
+  flashcard of flashcards;
+  track flashcard.id
+  ) {
+
+  <app-flashcard-card [flashcard]="flashcard" (editRequested)="editFlashcard($event)"
+    (deleteRequested)="deleteFlashcard($event)">
+  </app-flashcard-card>
+
+  }
+
+</div>

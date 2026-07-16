@@ -1,0 +1,25 @@
+<div class="flashcard">
+
+  <img
+    [src]="flashcard().imageUrl"
+    [alt]="flashcard().question">
+
+  <h3>
+    {{ flashcard().question }}
+  </h3>
+
+  <div class="actions">
+
+    <button
+      (click)="requestEdit()">
+      Edit
+    </button>
+
+    <button
+      (click)="requestDelete()">
+      Delete
+    </button>
+
+  </div>
+
+</div>
