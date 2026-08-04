@@ -1,53 +1,87 @@
-import { Service } from '@angular/core';
+import { Service, inject } from '@angular/core';
 
+import { Database } from '../models/database';
 import { Category } from '../models/category';
 import { Flashcard } from '../models/flashcard';
+
+import { Storage } from './database-storage';
 
 @Service()
 export class FlashcardData {
 
-    private categories: Category[] = [
-        {
-            id: 1,
-            name: 'Mathematics'
-        },
-        {
-            id: 2,
-            name: 'Japanese'
-        }
-    ];
+    private storage = inject(Storage);
 
-    private flashcards: Flashcard[] = [
-        {
-            id: 1,
-            categoryId: 1,
-            question: 'What is 2 + 2?',
-            answer: '4',
-            imageUrl: 'https://placehold.co/300'
-        }
-    ];
+    private readonly defaultDatabase: Database = {
+
+        categories: [
+            {
+                id: 1,
+                name: 'Mathematics'
+            },
+            {
+                id: 2,
+                name: 'Japanese'
+            }
+        ],
+
+        flashcards: [
+            {
+                id: 1,
+                categoryId: 1,
+                question: 'What is 2 + 2?',
+                answer: '4',
+                imageUrl: 'https://placehold.co/300'
+            }
+        ]
+
+    };
+
+    private database: Database =
+        this.storage.load()
+        ?? structuredClone(this.defaultDatabase);
+
+    private saveDatabase(): void {
+
+        this.storage.save(
+            this.database
+        );
+
+    }
 
     getCategories(): Category[] {
-        return this.categories;
+
+        return this.database.categories;
+
     }
 
-    addCategory(name: string): void {
+    addCategory(
+        name: string
+    ): void {
 
-        const newCategory: Category = {
+        this.database.categories.push({
+
             id: Date.now(),
             name
-        };
 
-        this.categories.push(newCategory);
+        });
+
+        this.saveDatabase();
 
     }
 
-    deleteCategory(id: number): void {
+    deleteCategory(
+        id: number
+    ): void {
 
-        this.categories =
-            this.categories.filter(
-                category => category.id !== id
+        this.database.categories =
+            this.database.categories.filter(
+
+                category =>
+                    category.id !== id
+
             );
+
+        this.saveDatabase();
 
     }
 
@@ -57,8 +91,11 @@ export class FlashcardData {
     ): void {
 
         const category =
-            this.categories.find(
-                category => category.id === id
+            this.database.categories.find(
+
+                category =>
+                    category.id === id
+
             );
 
         if (!category) {
@@ -67,14 +104,19 @@ export class FlashcardData {
 
         category.name = newName;
 
+        this.saveDatabase();
+
     }
 
     getCategoryById(
         id: number
     ): Category | undefined {
 
-        return this.categories.find(
-            category => category.id === id
+        return this.database.categories.find(
+
+            category =>
+                category.id === id
+
         );
 
     }
@@ -85,7 +127,11 @@ export class FlashcardData {
 
         flashcard.id = Date.now();
 
-        this.flashcards.push(flashcard);
+        this.database.flashcards.push(
+            flashcard
+        );
+
+        this.saveDatabase();
 
     }
 
@@ -93,22 +139,27 @@ export class FlashcardData {
         id: number
     ): void {
 
-        this.flashcards =
-            this.flashcards.filter(
+        this.database.flashcards =
+            this.database.flashcards.filter(
+
                 flashcard =>
                     flashcard.id !== id
+
             );
 
-    }
+        this.saveDatabase();
 
+    }
 
     getFlashcardsByCategory(
         categoryId: number
     ): Flashcard[] {
 
-        return this.flashcards.filter(
+        return this.database.flashcards.filter(
+
             flashcard =>
                 flashcard.categoryId === categoryId
+
         );
 
     }

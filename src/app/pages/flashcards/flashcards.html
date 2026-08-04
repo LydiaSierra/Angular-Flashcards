@@ -34,9 +34,11 @@
   track flashcard.id
   ) {
 
-  <app-flashcard-card [flashcard]="flashcard" (editRequested)="editFlashcard($event)"
+  <app-flashcard-list-item
+    [flashcard]="flashcard"
+    (editRequested)="editFlashcard($event)"
     (deleteRequested)="deleteFlashcard($event)">
-  </app-flashcard-card>
+  </app-flashcard-list-item>
 
   }
 

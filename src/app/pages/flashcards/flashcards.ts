@@ -5,11 +5,11 @@ import { Flashcard } from '../../models/flashcard';
 import { FlashcardForm } from '../../components/flashcard-form/flashcard-form';
 import { FlashcardData } from '../../services/flashcard-data';
 import { Category } from '../../models/category';
-import { FlashcardCard } from '../../components/flashcard-card/flashcard-card';
+import { FlashcardListItem } from '../../components/flashcard-list-item/flashcard-list-item';
 
 @Component({
   selector: 'app-flashcards',
-  imports: [FlashcardForm, FlashcardCard],
+  imports: [ FlashcardForm, FlashcardListItem],
   templateUrl: './flashcards.html',
   styleUrl: './flashcards.css',
 })

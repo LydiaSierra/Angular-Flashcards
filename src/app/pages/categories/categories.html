@@ -1,25 +1,39 @@
-<h2>Categories</h2>
+<section class="page">
 
-<input
-  type="text"
-  placeholder="Category name"
-  [(ngModel)]="newCategoryName">
+  <h1>Categories</h1>
 
-<button
-  (click)="addCategory()">
-  Add Category
-</button>
+  <div class="new-category">
 
-<hr>
+    <input
+      type="text"
+      placeholder="New category..."
+      [(ngModel)]="newCategoryName">
 
-@for (
-  category of categories;
-  track category.id
-) {
-  <app-category-card
-    [category]="category"
-    (openRequested)="openCategory($event)"
-    (editRequested)="editCategory($event)"
-    (deleteRequested)="deleteCategory($event)">
-  </app-category-card>
-}
+    <button
+      (click)="addCategory()">
+
+      Add
+
+    </button>
+
+  </div>
+
+  <div class="categories-list">
+
+    @for (
+      category of categories;
+      track category.id
+    ) {
+
+      <app-category-card
+        [category]="category"
+        (openRequested)="openCategory($event)"
+        (editRequested)="editCategory($event)"
+        (deleteRequested)="deleteCategory($event)">
+      </app-category-card>
+
+    }
+
+  </div>
+
+</section>

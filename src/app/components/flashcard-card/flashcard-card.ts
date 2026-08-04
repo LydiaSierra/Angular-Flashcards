@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 
 import { Flashcard }
   from '../../models/flashcard';
@@ -15,6 +15,27 @@ export class FlashcardCard {
     input.required<Flashcard>();
 
   flipped =
-    input.required<boolean>();
+    input(false);
+
+  showActions =
+    input(false);
+
+  editRequested =
+    output<number>();
+
+  deleteRequested =
+    output<number>();
+
+  onEdit(): void {
+    this.editRequested.emit(
+      this.flashcard().id
+    );
+  }
+
+  onDelete(): void {
+    this.deleteRequested.emit(
+      this.flashcard().id
+    );
+  }
 
 }

@@ -1,1 +1,177 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+
+    color-scheme: light;
+
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+
+    --background: #f5f7fb;
+    --surface: #ffffff;
+
+    --text: #1f2937;
+    --text-light: #6b7280;
+
+    --border: #e5e7eb;
+
+    --danger: #ef4444;
+    --success: #10b981;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+
+    --space-xs: .25rem;
+    --space-sm: .5rem;
+    --space-md: 1rem;
+    --space-lg: 2rem;
+    --space-xl: 3rem;
+
+    --shadow:
+        0 8px 30px rgb(0 0 0 / 0.08);
+
+    font-family:
+        Inter,
+        system-ui,
+        sans-serif;
+
+}
+
+*,
+*::before,
+*::after {
+
+    box-sizing: border-box;
+
+}
+
+html {
+
+    font-size: 16px;
+
+}
+
+body {
+
+    margin: 0;
+
+    background: var(--background);
+
+    color: var(--text);
+
+    font-family: inherit;
+
+    line-height: 1.5;
+
+}
+
+button,
+input {
+
+    font: inherit;
+
+}
+
+button {
+
+    cursor: pointer;
+
+    transition:
+        transform .15s ease,
+        background .2s ease,
+        box-shadow .2s ease;
+
+}
+
+button:hover {
+
+    transform: translateY(-2px);
+
+}
+
+button:active {
+
+    transform: scale(.98);
+
+}
+
+img {
+
+    display: block;
+
+    max-width: 100%;
+
+}
+
+.btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: .5rem;
+
+    padding: .75rem 1.25rem;
+
+    border: none;
+
+    border-radius: var(--radius-md);
+
+    font-size: .95rem;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition:
+        background .2s ease,
+        color .2s ease,
+        transform .15s ease,
+        box-shadow .2s ease;
+
+}
+
+.btn-primary {
+
+    background: var(--primary);
+
+    color: white;
+
+}
+
+.btn-primary:hover {
+
+    background: var(--primary-hover);
+
+}
+
+.btn-secondary {
+
+    background: var(--surface);
+
+    color: var(--text);
+
+    border: 1px solid var(--border);
+
+}
+
+.btn-secondary:hover {
+
+    background: var(--background);
+
+}
+
+.btn-danger {
+
+    background: var(--danger);
+
+    color: white;
+
+}
+
+.btn-danger:hover {
+
+    filter: brightness(.95);
+
+}

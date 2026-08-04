@@ -1,11 +1,33 @@
 <header class="app-header">
 
-  <h1 routerLink="/">
-    📚 Flashcards
-  </h1>
+  <div class="header-content">
+
+    <a
+      routerLink="/"
+      class="logo">
+
+      📚 Flashcards
+
+    </a>
+
+    <nav>
+
+      <a
+        routerLink="/"
+        class="home-link">
+
+        🏠 Home
+
+      </a>
+
+    </nav>
+
+  </div>
 
 </header>
 
-<hr>
+<main class="app-container">
 
-<router-outlet></router-outlet>
+  <router-outlet />
+
+</main>

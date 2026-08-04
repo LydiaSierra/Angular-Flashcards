@@ -1,7 +1,47 @@
-<div class="card">
-  <h3>{{ category().name }}</h3>
+<div class="category-card">
 
-  <button (click)="onOpen()">Open</button>
-  <button (click)="onEdit()">Edit</button>
-  <button (click)="onDelete()">Delete</button>
+  <div class="category-info">
+
+    <h2>
+
+      {{ category().name }}
+
+    </h2>
+
+  </div>
+
+  <div class="actions">
+
+    <button
+      class="btn btn-secondary"
+      type="button"
+      (click)="onEdit()"
+      title="Edit">
+
+      Edit
+
+    </button>
+
+    <button
+      type="button"
+      class="btn btn-danger"
+      (click)="onDelete()"
+      title="Delete">
+
+      Delete
+
+    </button>
+
+    <button
+      type="button"
+      class="btn btn-primary"
+      (click)="onOpen()"
+      title="Open">
+
+      Open
+ 
+    </button>
+
+  </div>
+
 </div>

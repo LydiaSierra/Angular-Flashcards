@@ -1,6 +1,69 @@
-.card {
-  border: 1px solid #ddd;
-  padding: 1rem;
-  border-radius: 12px;
-  margin-bottom: 1rem;
+.category-card {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 1rem 1.25rem;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease;
+
+}
+
+.category-card:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow: var(--shadow);
+
+}
+
+.category-info h2 {
+
+    margin: 0;
+
+    font-size: 1.1rem;
+
+    font-weight: 600;
+
+}
+
+.actions {
+
+    display: flex;
+
+    gap: .5rem;
+
+}
+
+.actions button {
+
+    width: 40px;
+
+    height: 40px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: transparent;
+
+    font-size: 1rem;
+
+}
+
+.actions button:hover {
+
+    background: var(--background);
+
 }

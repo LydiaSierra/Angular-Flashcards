@@ -29,4 +29,20 @@
 
   </div>
 
+  @if (showActions()) {
+
+    <div class="actions">
+
+      <button type="button" (click)="onEdit()">
+        Edit
+      </button>
+
+      <button type="button" (click)="onDelete()">
+        Delete
+      </button>
+
+    </div>
+
+  }
+
 </div>
